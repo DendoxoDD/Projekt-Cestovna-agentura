@@ -1,74 +1,63 @@
 <?php
 $pageTitle = "Contact";
 $activePage = "contact";
+
+$name = "";
+$phone = "";
+$email = "";
+$message = "";
+$successMessage = "";
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $name = trim($_POST["name"] ?? "");
+    $phone = trim($_POST["phone"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $message = trim($_POST["message"] ?? "");
+
+    $successMessage = "Formulár bol odoslaný úspešne.";
+}
+
 include 'partials/header.php';
 ?>
 
-<head>
-   <!-- basic -->
-   <meta charset="utf-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <!-- mobile metas -->
-   <meta name="viewport" content="width=device-width, initial-scale=1">
-   <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-   <!-- site metas -->
-   <title>About</title>
-   <meta name="keywords" content="">
-   <meta name="description" content="">
-   <meta name="author" content="">
-   <!-- bootstrap css -->
-   <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-   <!-- style css -->
-   <link rel="stylesheet" type="text/css" href="css/style.css">
-   <!-- Responsive-->
-   <link rel="stylesheet" href="css/responsive.css">
-   <!-- fevicon -->
-   <link rel="icon" href="images/fevicon.png" type="image/gif" />
-   <!-- Scrollbar Custom CSS -->
-   <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-   <!-- Tweaks for older IEs-->
-   <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-   <!-- fonts -->
-   <link href="https://fonts.googleapis.com/css?family=Poppins:400,700|Righteous&display=swap" rel="stylesheet">
-   <!-- owl stylesheets -->
-   <link rel="stylesheet" href="css/owl.carousel.min.css">
-   <link rel="stylesheet" href="css/owl.theme.default.min.css">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/2.1.5/jquery.fancybox.min.css"
-      media="screen">
-</head>
+<div class="contact_section layout_padding">
+   <div class="container">
+      <h1 class="contact_taital">Request A Call Back</h1>
 
-<body>
-   <!-- contact section start -->
-   <div class="contact_section layout_padding">
-      <div class="container">
-         <h1 class="contact_taital">Request A Call Back</h1>
-         <div class="email_text">
-            <div class="form-group">
-               <input type="text" class="email-bt" placeholder="Name" name="Email">
-            </div>
-            <div class="form-group">
-               <input type="text" class="email-bt" placeholder="Phone Numbar" name="Email">
-            </div>
-            <div class="form-group">
-               <input type="text" class="email-bt" placeholder="Email" name="Email">
-            </div>
-            <div class="form-group">
-               <textarea class="massage-bt" placeholder="Massage" rows="5" id="comment" name="Massage"></textarea>
-            </div>
-            <div class="send_btn"><a href="#">SEND</a></div>
+      <?php if (!empty($successMessage)): ?>
+         <div style="background:#d4edda; color:#155724; padding:15px; margin-bottom:20px; border-radius:5px;">
+            <?php echo htmlspecialchars($successMessage); ?>
          </div>
+
+         <div style="background:#f8f9fa; padding:15px; margin-bottom:20px; border-radius:5px;">
+            <h3>Prijaté údaje:</h3>
+            <p><strong>Meno:</strong> <?php echo htmlspecialchars($name); ?></p>
+            <p><strong>Telefón:</strong> <?php echo htmlspecialchars($phone); ?></p>
+            <p><strong>Email:</strong> <?php echo htmlspecialchars($email); ?></p>
+            <p><strong>Správa:</strong> <?php echo nl2br(htmlspecialchars($message)); ?></p>
+         </div>
+      <?php endif; ?>
+
+      <div class="email_text">
+         <form method="POST" action="contact.php">
+            <div class="form-group">
+               <input type="text" class="email-bt" placeholder="Name" name="name" value="<?php echo htmlspecialchars($name); ?>" required>
+            </div>
+            <div class="form-group">
+               <input type="text" class="email-bt" placeholder="Phone Number" name="phone" value="<?php echo htmlspecialchars($phone); ?>" required>
+            </div>
+            <div class="form-group">
+               <input type="email" class="email-bt" placeholder="Email" name="email" value="<?php echo htmlspecialchars($email); ?>" required>
+            </div>
+            <div class="form-group">
+               <textarea class="massage-bt" placeholder="Message" rows="5" name="message" required><?php echo htmlspecialchars($message); ?></textarea>
+            </div>
+            <div class="send_btn">
+               <button type="submit" style="border:none; background:none; color:inherit; cursor:pointer;">SEND</button>
+            </div>
+         </form>
       </div>
    </div>
-   <!-- contact section end -->
-   <!-- copyright section start -->
-   <div class="copyright_section">
-      <div class="container">
-         <p class="copyright_text">2020 All Rights Reserved. Design by <a href="https://html.design">Free html
-               Templates</a> Distributed by <a href="https://themewagon.com">ThemeWagon</a></p>
-      </div>
-   </div>
-   <!-- copyright section end -->
-</html>
+</div>
 
 <?php include 'partials/footer.php'; ?>
